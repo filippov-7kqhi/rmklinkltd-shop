@@ -1,0 +1,78 @@
+/* RMK LINK LTD: small additions to Tailwind */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+/* Visible keyboard focus: navy on light areas, light brass on dark areas */
+:focus-visible {
+  outline: 3px solid #1F3A4D;
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: #E0B970;
+}
+#main:focus,
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Hero background: soft brass glow and a faint grid */
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(200, 150, 62, 0.20), transparent 42%),
+    linear-gradient(rgba(246, 244, 239, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 244, 239, 0.05) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+
+/* Mobile menu icon swap */
+#menu-toggle .icon-close { display: none; }
+#menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+#menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Header shadow once the page scrolls */
+#site-header.is-scrolled {
+  box-shadow: 0 6px 24px -12px rgba(26, 29, 33, 0.35);
+}
+
+/* Legal dialogs */
+.legal-dialog::backdrop {
+  background: rgba(26, 29, 33, 0.72);
+}
+.legal-copy h3 {
+  font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1F3A4D;
+  margin-bottom: 0.35rem;
+}
+.legal-copy p + p,
+.legal-copy ul + p,
+.legal-copy p + ul {
+  margin-top: 0.6rem;
+}
+.legal-copy a {
+  color: #1F3A4D;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.modal-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
